@@ -5,6 +5,7 @@ import html
 import requests
 
 # ====== 設定區 ======
+HASHTAGS = "#傳說對決 #傳說對決帳號 #傳說帳號 #傳說交易 #遊戲帳號 #帳號買賣 #AOV"
 WP_URLS = [
     "https://xsjstore.com",
     # "https://你的第二個網站.com",
@@ -89,9 +90,14 @@ for site_url, target_key, target in queue:
         caption_parts.append(f"價格：{price_str}")
     if clean_desc:
         caption_parts.append(clean_desc)
-    if link:
-        caption_parts.append(f"商品連結：{link}")
-    caption = "\n\n".join(caption_parts)[:2200]
+
+    # 把 Hashtag 接在最下面，並確保總字數不超過 IG 上限 2200 字
+    if HASHTAGS:
+        max_body_len = 2200 - len(HASHTAGS) - 2
+        body = "\n\n".join(caption_parts)[:max_body_len]
+        caption = f"{body}\n\n{HASHTAGS}"
+    else:
+        caption = "\n\n".join(caption_parts)[:2200]
 
     img_urls = []
     for img in target.get("images", []):
