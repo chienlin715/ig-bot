@@ -10,8 +10,8 @@ WP_URLS = [
     "https://xsjstore.com",
     # "https://你的第二個網站.com",
 ]
-MAX_POSTS_PER_RUN = 10   # 每次執行最多連發幾篇（建議 5～10，避免觸及 IG 頻率限制）
-DELAY_BETWEEN_POSTS = 20 # 每發完一篇休息幾秒再發下一篇
+MAX_POSTS_PER_RUN = 5   # 每次執行最多連發幾篇（建議 5～10，避免觸及 IG 頻率限制）
+DELAY_BETWEEN_POSTS =60 # 每發完一篇休息幾秒再發下一篇
 # ====================
 
 IG_USER_ID = os.environ["IG_USER_ID"]
