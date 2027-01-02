@@ -165,6 +165,10 @@ for site_url, target_key, target in queue:
             time.sleep(DELAY_BETWEEN_POSTS)
 
     except Exception as e:
-        print(f"發布 {target_key}（{name}）失敗，繼續下一篇。錯誤: {e}")
+        print(f"發布 {target_key}（{name}）失敗。錯誤: {e}")
+        # 只要遇到 Meta API 封鎖或 5258005，立刻中斷整個迴圈不再硬撞
+        if "API access blocked" in str(e) or "5258005" in str(e):
+            print("偵測到 Meta API 封鎖，提前終止本次執行。")
+            break
 
 print(f"本次執行完畢，共成功發布 {published_count} 篇。")
